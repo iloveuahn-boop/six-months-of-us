@@ -3,18 +3,16 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Six Months of Aahan & Pavni</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
-  background: #f9eedb;
-  color: #694e49;
+  background: #e9e2f2;
+  color: #51435e;
   font-family: Georgia, serif;
   text-align: center;
   overscroll-behavior: none;
@@ -22,12 +20,12 @@ body {
 
 button {
   font: bold 16px Georgia, serif;
-  color: #694e49;
-  background: #f4c2ce;
-  border: 2px solid #a6757e;
-  border-radius: 10px;
-  padding: 13px 20px;
-  box-shadow: 0 4px #a6757e;
+  background: #cbb5e1;
+  color: #51435e;
+  border: 2px solid #827095;
+  border-radius: 9px;
+  padding: 12px 20px;
+  box-shadow: 0 4px #827095;
   cursor: pointer;
   touch-action: manipulation;
 }
@@ -48,73 +46,57 @@ button:active {
 }
 
 .welcome {
-  background: #fff5e7f5;
-  border: 4px double #a97c71;
-  border-radius: 18px;
-  padding: 30px 22px;
-  width: min(390px, 100%);
-  box-shadow: 0 8px 35px #49332b66;
+  background: #fff8edf5;
+  border: 4px double #827095;
+  border-radius: 15px;
+  padding: 28px;
+  max-width: 370px;
+  box-shadow: 0 8px 30px #0005;
 }
 
-h1 {
-  font-size: 32px;
-  line-height: 1.2;
-}
-
-.small {
-  font-size: 13px;
-  letter-spacing: 2px;
-}
+h1 { font-size: 30px; }
 
 #game {
   display: none;
-  max-width: 900px;
+  max-width: 950px;
   margin: auto;
 }
 
 header {
   padding: 10px;
-  background: #fff5e7;
-  border-bottom: 2px solid #c3a18d;
+  background: #fff8ed;
+  border-bottom: 2px solid #827095;
 }
 
-header h3 {
-  margin: 3px;
-}
-
-#counter {
-  margin: 6px;
-  font-size: 14px;
-}
+header h3 { margin: 3px; }
+#counter { margin: 6px; }
 
 #viewport {
-  position: relative;
+  height: min(58dvh, 550px);
   width: 100%;
-  height: min(57dvh, 550px);
   overflow: hidden;
-  background: #b7cb98;
-  border-bottom: 3px solid #977a66;
+  background: #829767;
   touch-action: none;
 }
 
 canvas {
-  display: block;
   width: 100%;
   height: 100%;
+  display: block;
   image-rendering: pixelated;
 }
 
 #hint {
-  min-height: 20px;
   font-size: 14px;
+  min-height: 20px;
   margin: 10px;
 }
 
 .controls {
   display: flex;
-  align-items: center;
   justify-content: space-around;
-  padding: 6px 12px 16px;
+  align-items: center;
+  padding: 5px 12px 15px;
   user-select: none;
 }
 
@@ -128,16 +110,13 @@ canvas {
   width: 48px;
   height: 48px;
   padding: 0;
-  background: #fff1dc;
-  border-color: #ad947e;
-  box-shadow: 0 3px #ad947e;
   font-size: 23px;
   touch-action: none;
 }
 
-#interact {
-  width: 88px;
-  height: 88px;
+#enter {
+  width: 85px;
+  height: 85px;
   border-radius: 50%;
   padding: 0;
 }
@@ -147,47 +126,47 @@ canvas {
   position: fixed;
   inset: 0;
   overflow: auto;
-  background: #f8ead9;
-  padding: 24px 16px;
+  padding: 25px 15px;
+  background: #e9e2f2;
   z-index: 30;
 }
 
 .room-card {
+  background: #fff8ed;
+  border: 4px double #827095;
+  border-radius: 14px;
   max-width: 440px;
   margin: 15px auto;
-  background: #fff8eb;
-  border: 4px double #b68d7d;
-  border-radius: 14px;
-  padding: 22px;
+  padding: 24px;
 }
 
-.photo-frame {
+#photo {
   min-height: 180px;
-  background: #efdfcc;
-  border: 8px solid #bd967b;
+  background: #e2d5eb;
+  border: 7px solid #a38eb5;
+  margin: 20px 0;
+  padding: 10px;
   display: grid;
   place-items: center;
-  margin: 20px 0;
-  padding: 12px;
 }
 
-.photo-frame img {
+#photo img {
   max-width: 100%;
 }
 
 #toast {
+  display: none;
   position: fixed;
   bottom: 20px;
   left: 50%;
   transform: translateX(-50%);
-  background: #694e49;
+  background: #51435e;
   color: white;
-  padding: 12px 18px;
+  padding: 12px 20px;
   border-radius: 10px;
-  z-index: 50;
-  display: none;
   width: max-content;
   max-width: 90%;
+  z-index: 50;
 }
 </style>
 </head>
@@ -196,14 +175,11 @@ canvas {
 
 <div id="intro">
   <div class="welcome">
-    <div style="font-size:38px">🌻</div>
-    <p class="small">15 JUNE — 15 DECEMBER</p>
+    <div style="font-size:40px">🌻</div>
+    <p>15 JUNE • 15 DECEMBER</p>
     <h1>Six Months of<br>Aahan & Pavni</h1>
     <p>A little town filled with our memories.</p>
-    <button onclick="startGame()">
-      ♡ Begin adventure
-    </button>
-    <p class="small">MADE WITH LOVE</p>
+    <button onclick="startGame()">Begin adventure ♡</button>
   </div>
 </div>
 
@@ -229,7 +205,7 @@ canvas {
       <button data-dir="right">▶</button>
     </div>
 
-    <button id="interact" onclick="enterPlace()">
+    <button id="enter" onclick="enterPlace()">
       ♡<br>Enter
     </button>
   </div>
@@ -237,42 +213,39 @@ canvas {
 
 <div id="room">
   <div class="room-card">
-    <div id="roomIcon" style="font-size:42px"></div>
+    <div id="roomIcon" style="font-size:45px"></div>
     <h1 id="roomTitle"></h1>
     <p id="roomText"></p>
 
-    <div class="photo-frame" id="photo">
-      Our photograph goes here ♡
-    </div>
+    <div id="photo">Our photograph goes here ♡</div>
 
     <button id="collect" onclick="collectMemory()">
       🌻 Collect memory
     </button>
   </div>
 
-  <button onclick="leavePlace()">
-    ← Back to town
-  </button>
+  <button onclick="leavePlace()">← Back to town</button>
 </div>
 
 <div id="toast"></div>
 
 <script>
+
 const canvas = document.getElementById("world");
 const ctx = canvas.getContext("2d");
 const map = new Image();
 
-const W = 1536;
-const H = 1024;
+const W = 1648;
+const H = 928;
 
 let ready = false;
 let playing = false;
 let currentPlace = null;
 
 const player = {
-  x: 768,
-  y: 840,
-  direction: "down",
+  x: 830,
+  y: 890,
+  direction: "up",
   moving: false
 };
 
@@ -280,111 +253,108 @@ const places = [
   {
     name: "Icecream Factory",
     icon: "🍦",
-    x: 190, y: 454,
-    text: "A little scoop of happiness.",
-    photo: "icecream.jpg"
+    x: 250, y: 530,
+    photo: "icecream.jpg",
+    text: "A little scoop of happiness."
   },
   {
     name: "Echoes Cafe",
     icon: "🍣",
-    x: 490, y: 355,
-    text: "A cozy little sushi date.",
-    photo: "echoes.jpg"
+    x: 620, y: 530,
+    photo: "echoes.jpg",
+    text: "Our little sushi date."
   },
   {
     name: "Cinema",
     icon: "🎬",
-    x: 1025, y: 290,
-    text: "A little moment from our movie dates.",
-    photo: "cinema.jpg"
+    x: 1060, y: 520,
+    photo: "cinema.jpg",
+    text: "A memory from our movie dates."
   },
   {
     name: "Pavni's Shop",
     icon: "🎀",
-    x: 1360, y: 410,
-    text: "A special little corner of our town.",
-    photo: "shop.jpg"
+    x: 1415, y: 535,
+    photo: "shop.jpg",
+    text: "A special little corner of our town."
   },
   {
     name: "Manish Mart",
     icon: "🛒",
-    x: 310, y: 706,
-    text: "Even ordinary places hold memories.",
-    photo: "mart.jpg"
+    x: 460, y: 725,
+    photo: "mart.jpg",
+    text: "Even ordinary places hold special memories."
   },
   {
     name: "College",
     icon: "📚",
-    x: 1140, y: 600,
-    text: "Another chapter of our story.",
-    photo: "college.jpg"
+    x: 1190, y: 725,
+    photo: "college.jpg",
+    text: "Another chapter of our story."
   },
   {
     name: "KFC",
     icon: "🍗",
-    x: 230, y: 920,
-    text: "Good food and good company.",
-    photo: "kfc.jpg"
+    x: 250, y: 890,
+    photo: "kfc.jpg",
+    text: "Good food and good company."
   },
   {
     name: "Aahan's Heart",
-    icon: "💗",
-    x: 1340, y: 866,
-    text: "Happy six months, Pavni!",
+    icon: "❤️",
+    x: 830, y: 245,
     photo: "heart.jpg",
+    text: "Happy six months, Pavni!",
     final: true
   }
 ];
 
 const obstacles = [
-  [50,145,280,290],
-  [350,25,290,245],
-  [875,20,290,250],
-  [1210,100,290,290],
-  [75,480,380,205],
-  [1010,310,260,275],
-  [55,715,310,185],
-  [1200,465,295,380],
-  [650,415,235,210],
-  [450,760,180,95],
-  [910,760,180,95],
-  [410,945,285,79],
-  [840,945,330,79]
+  [135,320,220,195],
+  [500,315,225,190],
+  [940,315,245,185],
+  [1300,320,240,195],
+  [330,535,255,170],
+  [1060,530,255,175],
+  [125,700,225,165],
+  [730,560,205,150],
+  [625,735,130,60],
+  [915,735,115,60],
+  [435,835,320,93],
+  [910,835,330,93],
+  [0,200,765,95],
+  [900,200,748,95],
+  [710,65,245,170],
+  [380,310,105,155],
+  [1190,380,100,115]
 ];
 
 let visited = new Set();
 
 try {
-  visited = new Set(
-    JSON.parse(localStorage.getItem("anniversaryMemories") || "[]")
-  );
+  visited = new Set(JSON.parse(
+    localStorage.getItem("ourTownMemories") || "[]"
+  ));
 } catch(e) {}
 
 const keys = {};
 
-function resize() {
-  const viewport = document.getElementById("viewport");
-  canvas.width = viewport.clientWidth || 360;
-  canvas.height = viewport.clientHeight || 450;
-  ctx.imageSmoothingEnabled = false;
-}
-
-window.addEventListener("resize", resize);
-
-map.onload = () => {
-  ready = true;
-};
+map.onload = () => ready = true;
 
 map.onerror = () => {
-  showToast("Could not load town.png. Check the filename.");
+  showToast("Cannot find town.png");
 };
 
 map.src = "town.png";
 
-function updateCounter() {
-  document.getElementById("counter").textContent =
-    "🌻 " + visited.size + " / 7 memories";
+function resize() {
+  const v = document.getElementById("viewport");
+  canvas.width = v.clientWidth;
+  canvas.height = v.clientHeight;
+  ctx.imageSmoothingEnabled = false;
 }
+
+window.addEventListener("resize", resize);
 
 function startGame() {
   if (!ready) {
@@ -394,155 +364,177 @@ function startGame() {
 
   document.getElementById("intro").style.display = "none";
   document.getElementById("game").style.display = "block";
+
   playing = true;
   resize();
   updateCounter();
 }
 
+function updateCounter() {
+  document.getElementById("counter").textContent =
+    "🌻 " + visited.size + " / 7 memories";
+}
+
 function blocked(x,y) {
+
+  // Lock the northern staircase.
+  if (visited.size < 7 && y < 370) return true;
+
+  // Keep player within the town.
+  if (x < 95 || x > 1550 || y < 235 || y > 910)
+    return true;
+
   return obstacles.some(([a,b,w,h]) =>
-    x > a-7 && x < a+w+7 &&
-    y > b-5 && y < b+h+5
+    x > a-6 && x < a+w+6 &&
+    y > b-4 && y < b+h+4
   );
 }
 
 function nearby() {
   return places.find(p =>
-    Math.hypot(player.x-p.x, player.y-p.y) < 85
+    Math.hypot(player.x-p.x,player.y-p.y) < 65
   );
 }
 
-function drawCharacter(x,y,time) {
+function drawCharacter(time) {
+
   ctx.save();
-  ctx.translate(Math.round(x),Math.round(y));
+  ctx.translate(
+    Math.round(player.x),
+    Math.round(player.y)
+  );
 
-  const bob = player.moving ?
-    Math.floor(Math.sin(time/100)*2) : 0;
+  const step = player.moving
+    ? Math.floor(time/130)%2 : 0;
 
-  ctx.fillStyle = "#594b4544";
+  function pixel(x,y,w,h,color) {
+    ctx.fillStyle = color;
+    ctx.fillRect(x*2,y*2,w*2,h*2);
+  }
+
+  // Shadow
+  ctx.fillStyle = "#0003";
   ctx.beginPath();
-  ctx.ellipse(0,2,14,5,0,0,Math.PI*2);
+  ctx.ellipse(0,4,13,5,0,0,Math.PI*2);
   ctx.fill();
 
-  ctx.translate(0,bob);
-
-  function pixel(a,b,w,h,color) {
-    ctx.fillStyle=color;
-    ctx.fillRect(a*2,b*2,w*2,h*2);
-  }
-
-  // Hair outline
-  pixel(-5,-21,10,2,"#62453e");
-  pixel(-7,-19,14,10,"#62453e");
-  pixel(-8,-15,3,10,"#62453e");
-  pixel(5,-15,3,10,"#62453e");
-
-  // Hair highlights
-  pixel(-5,-19,10,3,"#9a7057");
-  pixel(-6,-16,3,7,"#9a7057");
-  pixel(4,-16,3,7,"#9a7057");
+  // Brown hair
+  pixel(-6,-21,12,3,"#513b35");
+  pixel(-8,-18,16,12,"#513b35");
+  pixel(-7,-17,3,13,"#80594a");
+  pixel(4,-17,3,13,"#80594a");
 
   // Face
-  pixel(-4,-16,8,8,"#ffdbbb");
-  pixel(-5,-14,10,5,"#ffdbbb");
+  pixel(-5,-17,10,9,"#ffdbb7");
 
-  // Eyes and cheeks
-  if(player.direction !== "up") {
-    pixel(-3,-13,1,2,"#533b36");
-    pixel(2,-13,1,2,"#533b36");
-    pixel(-4,-10,2,1,"#e8a0a6");
-    pixel(2,-10,2,1,"#e8a0a6");
-    pixel(-1,-9,2,1,"#bc7e79");
+  if(player.direction === "up") {
+    pixel(-6,-19,12,12,"#80594a");
   } else {
-    pixel(-5,-17,10,9,"#9a7057");
+    pixel(-3,-14,1,2,"#453338");
+    pixel(2,-14,1,2,"#453338");
+    pixel(-4,-11,2,1,"#d9979a");
+    pixel(2,-11,2,1,"#d9979a");
   }
 
-  // Pink bow
-  pixel(3,-22,4,4,"#b9758a");
-  pixel(4,-21,2,2,"#ffc7d8");
+  // Lavender bow
+  pixel(4,-22,4,4,"#9876bb");
+  pixel(5,-21,2,2,"#ddc7f5");
 
-  // Dress
-  pixel(-4,-8,8,5,"#a86e83");
-  pixel(-6,-4,12,5,"#a86e83");
-  pixel(-3,-7,6,4,"#f6bbd0");
-  pixel(-5,-3,10,3,"#f6bbd0");
-  pixel(-3,-6,6,2,"#fff1df");
+  // Purple dress
+  pixel(-4,-8,8,5,"#755a9b");
+  pixel(-6,-3,12,5,"#755a9b");
+  pixel(-3,-7,6,4,"#c3a7e5");
+  pixel(-5,-2,10,3,"#c3a7e5");
 
-  // Hands
-  pixel(-6,-7,2,4,"#ffdbbb");
-  pixel(4,-7,2,4,"#ffdbbb");
+  // Arms
+  pixel(-6,-7,2,4,"#ffdbb7");
+  pixel(4,-7,2,4,"#ffdbb7");
 
-  // Animated feet
-  const step = player.moving ?
-    Math.floor(time/130)%2 : 0;
-
-  pixel(-4,1-step,3,3,"#79584d");
-  pixel(1,step,3,3,"#79584d");
+  // Shoes
+  pixel(-4,2-step,3,3,"#513b35");
+  pixel(1,1+step,3,3,"#513b35");
 
   ctx.restore();
 }
 
 function draw(time) {
-  const scale = canvas.width < 600 ? 0.82 : 0.95;
 
-  const viewW = canvas.width/scale;
-  const viewH = canvas.height/scale;
+  const scale = canvas.width < 600 ? 0.78 : 0.95;
 
-  const cameraX = Math.max(0,
-    Math.min(W-viewW,player.x-viewW/2));
+  const vw = canvas.width/scale;
+  const vh = canvas.height/scale;
 
-  const cameraY = Math.max(0,
-    Math.min(H-viewH,player.y-viewH/2));
+  const cx = Math.max(0,
+    Math.min(W-vw,player.x-vw/2));
+
+  const cy = Math.max(0,
+    Math.min(H-vh,player.y-vh/2));
 
   ctx.clearRect(0,0,canvas.width,canvas.height);
   ctx.save();
-  ctx.scale(scale,scale);
-  ctx.translate(-cameraX,-cameraY);
 
+  ctx.scale(scale,scale);
+  ctx.translate(-cx,-cy);
   ctx.drawImage(map,0,0,W,H);
 
   places.forEach(p => {
-    const float = Math.sin(time/450+p.x)*4;
+    if(p.final) return;
 
-    ctx.font = "23px serif";
+    const float = Math.sin(time/400+p.x)*4;
+
+    ctx.font = "24px serif";
     ctx.textAlign = "center";
+    ctx.fillStyle = "#fff6bd";
 
-    const symbol = p.final
-      ? (visited.size >= 7 ? "💗" : "🔒")
-      : (visited.has(p.name) ? "🌻" : "✦");
-
-    ctx.fillStyle = "#fff5dc";
-    ctx.fillText(symbol,p.x,p.y-10+float);
+    ctx.fillText(
+      visited.has(p.name) ? "🌻" : "✦",
+      p.x,p.y-8+float
+    );
   });
 
-  // Floating petals
-  for(let i=0;i<18;i++) {
-    const x=(i*173+time/55)%W;
-    const y=(i*97+time/85)%H;
+  // Locked staircase gate
+  if(visited.size < 7) {
 
-    ctx.fillStyle="#f4b5ca";
-    ctx.fillRect(x,y,4,3);
-    ctx.fillStyle="#ffe3eb";
-    ctx.fillRect(x+1,y-1,2,2);
+    ctx.fillStyle = "#594359";
+    ctx.fillRect(780,350,100,12);
+
+    ctx.fillStyle = "#b69bc9";
+    ctx.fillRect(783,353,94,5);
+
+    for(let x=785;x<880;x+=15) {
+      ctx.fillStyle = "#594359";
+      ctx.fillRect(x,325,7,45);
+    }
+
+    ctx.font = "26px serif";
+    ctx.textAlign = "center";
+    ctx.fillText("🔒",830,345);
   }
 
-  drawCharacter(player.x,player.y,time);
+  drawCharacter(time);
   ctx.restore();
 
-  const p=nearby();
+  const p = nearby();
 
   document.getElementById("hint").textContent =
     p ? "♡ Enter " + p.name :
-    "Walk towards a sparkling doorway";
+    player.y < 410 && visited.size < 7
+      ? "Collect all seven memories to unlock the heart."
+      : "Follow the paths and find the sparkling doors.";
 }
 
 let previousTime = 0;
 
 function loop(time) {
-  const dt=Math.min((time-previousTime)/1000,0.05);
-  previousTime=time;
+
+  const dt = Math.min(
+    (time-previousTime)/1000,0.05
+  );
+
+  previousTime = time;
 
   if(playing && ready && !currentPlace) {
+
     let dx=0,dy=0;
 
     if(keys.up) dy--;
@@ -550,21 +542,18 @@ function loop(time) {
     if(keys.left) dx--;
     if(keys.right) dx++;
 
-    player.moving=!!(dx||dy);
+    player.moving = !!(dx||dy);
 
     if(dx<0) player.direction="left";
     if(dx>0) player.direction="right";
     if(dy<0) player.direction="up";
     if(dy>0) player.direction="down";
 
-    const length=Math.hypot(dx,dy)||1;
-    const speed=190;
+    const length = Math.hypot(dx,dy)||1;
+    const speed = 185;
 
-    const nx=Math.max(15,Math.min(W-15,
-      player.x+dx/length*speed*dt));
-
-    const ny=Math.max(30,Math.min(H-15,
-      player.y+dy/length*speed*dt));
+    const nx = player.x+dx/length*speed*dt;
+    const ny = player.y+dy/length*speed*dt;
 
     if(!blocked(nx,player.y)) player.x=nx;
     if(!blocked(player.x,ny)) player.y=ny;
@@ -576,7 +565,10 @@ function loop(time) {
 }
 
 function enterPlace() {
-  const p=nearby();
+
+  if(!playing || currentPlace) return;
+
+  const p = nearby();
 
   if(!p) {
     showToast("Walk closer to a doorway ♡");
@@ -584,7 +576,7 @@ function enterPlace() {
   }
 
   if(p.final && visited.size<7) {
-    showToast("Collect all seven sunflowers first!");
+    showToast("Collect all seven memories first!");
     return;
   }
 
@@ -602,9 +594,7 @@ function enterPlace() {
   const img=new Image();
 
   img.onload=()=>{
-    if(currentPlace===p) {
-      frame.replaceChildren(img);
-    }
+    if(currentPlace===p) frame.replaceChildren(img);
   };
 
   img.src=p.photo;
@@ -612,6 +602,7 @@ function enterPlace() {
   const collect=document.getElementById("collect");
 
   collect.style.display=p.final?"none":"inline-block";
+
   collect.textContent=visited.has(p.name)
     ?"🌻 Memory collected"
     :"🌻 Collect memory";
@@ -620,14 +611,16 @@ function enterPlace() {
 }
 
 function collectMemory() {
+
   if(!currentPlace || currentPlace.final) return;
 
   if(!visited.has(currentPlace.name)) {
+
     visited.add(currentPlace.name);
 
     try {
       localStorage.setItem(
-        "anniversaryMemories",
+        "ourTownMemories",
         JSON.stringify([...visited])
       );
     } catch(e) {}
@@ -636,8 +629,8 @@ function collectMemory() {
 
     showToast(
       visited.size===7
-      ?"Aahan's Heart is now unlocked! ♡"
-      :"You collected a sunflower! 🌻"
+      ?"Aahan's Heart is unlocked! ♡"
+      :"Sunflower collected! 🌻"
     );
   }
 
@@ -653,13 +646,14 @@ function leavePlace() {
 let toastTimer;
 
 function showToast(message) {
-  const toast=document.getElementById("toast");
-  toast.textContent=message;
-  toast.style.display="block";
+  const t=document.getElementById("toast");
+  t.textContent=message;
+  t.style.display="block";
 
   clearTimeout(toastTimer);
+
   toastTimer=setTimeout(()=>{
-    toast.style.display="none";
+    t.style.display="none";
   },2600);
 }
 
@@ -671,6 +665,7 @@ const keyMap={
 };
 
 window.addEventListener("keydown",e=>{
+
   const key=keyMap[e.key];
 
   if(key && playing && !currentPlace) {
@@ -678,31 +673,29 @@ window.addEventListener("keydown",e=>{
     keys[key]=true;
   }
 
-  if(e.key==="Enter" && playing && !currentPlace) {
-    enterPlace();
-  }
+  if(e.key==="Enter") enterPlace();
 
-  if(e.key==="Escape" && currentPlace) {
+  if(e.key==="Escape" && currentPlace)
     leavePlace();
-  }
 });
 
 window.addEventListener("keyup",e=>{
   if(keyMap[e.key]) keys[keyMap[e.key]]=false;
 });
 
-document.querySelectorAll("[data-dir]").forEach(button=>{
-  const dir=button.dataset.dir;
+document.querySelectorAll("[data-dir]").forEach(b=>{
 
-  button.addEventListener("pointerdown",e=>{
+  const dir=b.dataset.dir;
+
+  b.addEventListener("pointerdown",e=>{
     e.preventDefault();
-    button.setPointerCapture(e.pointerId);
+    b.setPointerCapture(e.pointerId);
     keys[dir]=true;
   });
 
   ["pointerup","pointercancel","lostpointercapture"]
     .forEach(event=>{
-      button.addEventListener(event,()=>{
+      b.addEventListener(event,()=>{
         keys[dir]=false;
       });
     });
@@ -713,7 +706,7 @@ window.addEventListener("blur",()=>{
 });
 
 requestAnimationFrame(loop);
-</script>
 
+</script>
 </body>
 </html>
