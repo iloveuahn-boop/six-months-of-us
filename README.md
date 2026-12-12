@@ -171,6 +171,188 @@ canvas {
 </style>
 </head>
 
+
+<style>
+.memory-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  width: 100%;
+}
+.memory-card {
+  background: #fff9ef;
+  border: 2px solid #c8b3db;
+  border-radius: 12px;
+  padding: 12px;
+  cursor: pointer;
+  color: #624b76;
+  font-family: Georgia, serif;
+}
+.memory-card img, .memory-card video {
+  width: 100%;
+  border-radius: 8px;
+  margin-top: 10px;
+}
+.memory-card p {
+  font-size: 14px;
+  line-height: 1.5;
+}
+.love-letter {
+  background: #fffaf0;
+  border: 3px double #b49acb;
+  border-radius: 15px;
+  padding: 22px;
+  margin-top: 25px;
+  color: #654c79;
+  line-height: 1.8;
+  text-align: center;
+  width: 100%;
+  box-sizing: border-box;
+}
+.love-letter img {
+  width: 85%;
+  max-width: 280px;
+  border: 5px solid #d8c4e8;
+  border-radius: 12px;
+}
+</style>
+
+<script>
+const anniversaryMemories = [
+  ["🍦 Icecream Factory", "icecream.jpeg",
+  "i miss being here it was so fun also we kissed for the first time so magical"],
+
+  ["🍣 Echoes Cafe", "echoes.jpeg",
+  "well go here soon again for the sushi it was soooo yum"],
+
+  ["🎬 Cinema", "cinema.jpeg",
+  "the odyssey is my fav film of all time"],
+
+  ["🎀 Pavni's Shop", "shop.jpeg",
+  "coming here just to see you for 5 minutes was alwayss so cute"],
+
+  ["🛒 Manish Mart", "mart.mp4",
+  "stop rem thr video we recorded and never did anything ab it 🤣"],
+
+  ["📚 College", "college.jpeg",
+  "i loved being at your college it was so fun baby"],
+
+  ["🍗 KFC", "kfc.jpeg",
+  "i miss that dog also this picture is so cute"]
+];
+
+function showAnniversaryGallery() {
+  const area = document.getElementById("photo");
+
+  area.innerHTML = `
+    <h2>Our little memories ♡</h2>
+    <p>Tap each memory to open it.</p>
+    <div class="memory-gallery"></div>
+
+    <div class="love-letter">
+      <div>🌻 ♡ 🌻 ♡ 🌻</div>
+      <h2>My baby ♡</h2>
+      <img src="pavni.jpeg" alt="Pavni">
+
+      <p>Baby,</p>
+
+      <p>You are the owner of my heart</p>
+
+      <p>You own me my heart my life everything</p>
+
+      <p>These 6 months have been the most magical experience of my life and now I finally know what love is and love is you baby.</p>
+
+      <p>I never imagined loving someone so much I Never realised I am capable of loving anyone so much until I found you and my life is now better than ever</p>
+
+      <p>Youre my everything and I love you so</p>
+
+      <p>Yours forever</p>
+      <p>Aahan</p>
+
+      <h3>Happy six months ♡</h3>
+      <div>15.06.2026 — 15.12.2026</div>
+      <div>🌻 ♡ 🌻 ♡ 🌻</div>
+    </div>
+  `;
+
+  const gallery = area.querySelector(".memory-gallery");
+
+  anniversaryMemories.forEach(([name, file, caption]) => {
+    const card = document.createElement("details");
+    card.className = "memory-card";
+
+    const media = file.endsWith(".mp4")
+      ? `<video src="${file}" controls playsinline preload="none"></video>`
+      : `<img src="${file}" loading="lazy" alt="${name}">`;
+
+    card.innerHTML = `
+      <summary>${name}</summary>
+      ${media}
+      <p>${caption}</p>
+    `;
+
+    gallery.appendChild(card);
+  });
+}
+
+enterPlace = function() {
+  if (!playing || currentPlace) return;
+
+  const p = nearby();
+
+  if (!p) {
+    showToast("Move closer to a location!");
+    return;
+  }
+
+  if (p.final && visited.size < 7) {
+    showToast("Collect all seven memories first!");
+    return;
+  }
+
+  currentPlace = p;
+
+  Object.keys(keys).forEach(k => keys[k] = false);
+
+  document.getElementById("roomTitle").textContent = p.name;
+  document.getElementById("roomIcon").textContent = p.icon;
+
+  const photo = document.getElementById("photo");
+  const collect = document.getElementById("collect");
+
+  if (p.final) {
+    document.getElementById("roomText").textContent =
+      "Happy six months, Pavni!";
+
+    collect.style.display = "none";
+    showAnniversaryGallery();
+  } else {
+    document.getElementById("roomText").textContent = p.text;
+
+    photo.innerHTML = `
+      <div style="padding:25px;text-align:center;">
+        <div style="font-size:50px;">🌻</div>
+        <p>A little memory of us</p>
+        <small>Discover this memory inside Aahan's Heart.</small>
+      </div>
+    `;
+
+    collect.style.display = "inline-block";
+    collect.textContent = visited.has(p.name)
+      ? "Memory collected ♡"
+      : "Collect memory 🌻";
+  }
+
+  document.getElementById("room").style.display = "block";
+};
+
+const previousLeavePlace = leavePlace;
+
+leavePlace = function() {
+  document.querySelectorAll("#photo video").forEach(v => v.pause());
+  previousLeavePlace();
+};
+</script>
 <body>
 
 <div id="intro">
